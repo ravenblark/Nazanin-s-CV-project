@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 370" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Nazanin's Desktop</title>
+  <rect x="12" y="12" width="376" height="346" rx="50" fill="#FAF6ED" />
+  <path d="M62 12 H338 Q388 12 388 62 V95 H12 V62 Q12 12 62 12Z" fill="#C9B6F6" />
+  <path d="M128 95 H284 V247 Z" fill="#C9B6F6" stroke="#2B2733" stroke-width="12" stroke-linejoin="miter" />
+  <path d="M112 358 V203 L264 358 Z" fill="#C9B6F6" stroke="#2B2733" stroke-width="12" stroke-linejoin="miter" />
+  <rect x="12" y="12" width="376" height="346" rx="50" stroke="#2B2733" stroke-width="12" />
+  <path d="M12 95 H388" stroke="#2B2733" stroke-width="12" />
+  <circle cx="62" cy="53" r="16" fill="#FF605C" />
+  <circle cx="112" cy="53" r="16" fill="#FFBD44" />
+  <circle cx="162" cy="53" r="16" fill="#4CAF83" />
+</svg>

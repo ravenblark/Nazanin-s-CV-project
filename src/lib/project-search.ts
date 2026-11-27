@@ -1,5 +1,7 @@
-﻿import { profile, projectTags, translations } from './content';
-import type { Project, ProjectTag } from './content';
+import { profile } from '../data/profile';
+import { projectTags } from '../data/projects';
+import type { Project, ProjectTag } from '../data/projects';
+import { translations } from '../i18n';
 
 export type ProjectSearch = {
   q?: string;

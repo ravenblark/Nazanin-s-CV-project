@@ -1,0 +1,13 @@
+.note-status { color: var(--muted); font-size: .89rem; margin-bottom: .45rem; }
+.note-list, .resume-list { margin: 0 0 .75rem; padding-inline-start: 1.25rem; }
+.note-list li + li, .resume-list li + li { margin-top: .32rem; }
+.note-list ::marker, .resume-list ::marker { color: var(--accent); }
+.text-link { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+.single-window { width: min(100%, 39rem); margin-inline: auto; }
+.single-window h3 { margin: 1rem 0 .55rem; }
+.single-window h3:first-child { margin-top: 0; }
+.contact-links, .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags { margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--lavender-soft); border-radius: 4px; padding: .18rem .5rem; font-size: .85rem; }
+
+.single-window--wide { width: min(100%, 63rem); }

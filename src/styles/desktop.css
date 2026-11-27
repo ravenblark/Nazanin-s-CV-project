@@ -1,0 +1,92 @@
+.desktop {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--lavender) 32%, transparent), color-mix(in srgb, var(--ink) 22%, transparent)),
+    var(--lavender) url('../twilight.png') center 58% / cover no-repeat;
+}
+.menubar, .footbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem 1.5rem;
+  background: var(--paper);
+  padding: .65rem clamp(1rem, 4vw, 3.4rem);
+}
+.menubar { border-bottom: 2px solid var(--ink); }
+.footbar { border-top: 2px solid var(--ink); font: 700 .875rem/1.4 var(--mono); }
+.footbar div, .menu { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .85rem; }
+.footbar a, .menu a { padding: .3rem .45rem; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+  font: 700 clamp(.86rem, 1.8vw, 1rem)/1.4 var(--mono);
+}
+.brand-logo { display: block; flex: none; }
+.menu-toggle { display: none; }
+.header-controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.menu a { font: 700 .9rem/1.4 var(--mono); text-decoration: none; border-radius: 4px; }
+.menu a:hover, .menu a[data-status="active"] { background: var(--lavender); }
+.language-switch {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+.language-switch button {
+  min-height: 34px;
+  padding: .25rem .55rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 700 .85rem/1.3 Tahoma, "Segoe UI", sans-serif;
+}
+.language-switch button:hover { background: var(--lavender); }
+.language-switch button[lang="fa"] { font-family: var(--persian-font); }
+.language-switch button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.workspace {
+  width: min(100%, 1260px);
+  margin-inline: auto;
+  padding: clamp(1.4rem, 4.6vw, 4rem) clamp(1rem, 3.6vw, 3rem);
+  display: grid;
+  grid-template-columns: 7.3rem minmax(0, 1fr);
+  gap: clamp(1.25rem, 4.5vw, 4rem);
+  align-items: start;
+}
+.desktop-icons { display: grid; gap: 1.05rem; justify-items: center; }
+.desktop-icons a {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: .3rem;
+  text-align: center;
+  text-decoration: none;
+}
+.desktop-icons a > span:last-child {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  padding: .24rem .4rem;
+  font: 700 .79rem/1.3 var(--mono);
+}
+.desktop-icons a:hover > span:last-child,
+.desktop-icons a[data-status="active"] > span:last-child {
+  background: var(--lavender-soft);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.desktop-icons a:focus-visible { outline-color: var(--paper); }
+.window-area { min-width: 0; }
+.window-area:focus { outline: none; }

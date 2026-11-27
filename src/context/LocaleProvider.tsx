@@ -1,15 +1,10 @@
-﻿import { createContext, useContext, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { translations } from './content';
-import type { Locale } from './content';
+import { translations } from '../i18n';
+import type { Locale } from '../i18n';
+import { LocaleContext } from './locale-context';
 
 const storageKey = 'nazanin-portfolio-language';
-
-const LocaleContext = createContext<{
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  copy: (typeof translations)[Locale];
-} | null>(null);
 
 function readLocale(): Locale {
   try {
@@ -37,10 +32,4 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale, copy]);
 
   return <LocaleContext.Provider value={{ locale, setLocale, copy }}>{children}</LocaleContext.Provider>;
-}
-
-export function useLocale() {
-  const context = useContext(LocaleContext);
-  if (!context) throw new Error('LocaleProvider is required');
-  return context;
 }

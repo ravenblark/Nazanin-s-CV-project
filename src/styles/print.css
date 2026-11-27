@@ -1,0 +1,50 @@
+@media print {
+  @page { size: A4; margin: 15mm; }
+  html:has(.resume-layout), body:has(.resume-layout) { background: #fff; }
+  body:has(.resume-layout) .menubar,
+  body:has(.resume-layout) .desktop-icons,
+  body:has(.resume-layout) .footbar,
+  .single-window--wide .titlebar,
+  .resume-portrait,
+  .resume-download,
+  .resume-screen-label,
+  .resume-project-grid,
+  .resume-writing,
+  .study-track { display: none; }
+  body:has(.resume-layout) .desktop,
+  body:has(.resume-layout) .workspace {
+    display: block;
+    min-height: auto;
+    width: auto;
+    padding: 0;
+    background: none;
+  }
+  .single-window--wide { width: auto; }
+  .single-window--wide .window {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+  .single-window--wide .window-content { padding: 0; }
+  .resume-layout { display: block; font-size: 10.5pt; }
+  .resume-identity {
+    margin-block-end: .85rem;
+    padding: 0 0 .6rem;
+    border: 0;
+    border-block-end: 2px solid var(--accent);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: start;
+  }
+  .resume-identity h3 { margin: 0 0 .2rem; font-size: 21pt; }
+  .resume-identity .role { margin-block-end: .2rem; }
+  .resume-contact { justify-content: flex-start; margin: 0; }
+  .resume-section { break-inside: avoid; }
+  .resume-section + .resume-section { margin-block-start: .65rem; padding-block-start: .65rem; }
+  .resume-section .tags li { border: 1px solid var(--line-soft); }
+  .degree-card { padding: .45rem .65rem; }
+  .resume-print-only { display: revert; }
+}

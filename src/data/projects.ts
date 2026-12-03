@@ -13,7 +13,7 @@ export const projects = [
     glyph: 'shop',
     owner: profile.slug,
     tags: ['storefront', 'react', 'typescript'],
-    liveUrl: null,
+    liveUrl: 'https://rate-limit-shop.vercel.app/',
   },
 ] as const;
 

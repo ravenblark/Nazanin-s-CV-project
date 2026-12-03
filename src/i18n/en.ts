@@ -84,12 +84,12 @@ export const english = {
     'f1-hub': {
       title: 'F1-HUB',
       category: 'Independent project',
-      description: 'A Formula 1 website I built and published as a solo frontend project.',
+      description: 'A personal project built with HTML, CSS, and JavaScript to practise the fundamentals, experiment with ideas, and strengthen my coding skills.',
     },
     'gang-of-forty-shop': {
-      title: 'Gang of Forty Shop',
+      title: 'Rate-limit shop',
       category: 'Bootcamp project',
-      description: 'A storefront project from the Gang of Forty frontend bootcamp.',
+      description: 'A simple, reliable online shop with products fetched from APIs. I used this project to learn React, including components, hooks, and other core React concepts.',
     },
   },
 };

@@ -1,15 +1,15 @@
 import { Link } from '@tanstack/react-router';
 import { useLocale } from '../hooks/useLocale';
 
-export function NotesPreview({ full = false }: { full?: boolean }) {
+export function NotesPreview() {
   const { copy } = useLocale();
   return (
     <>
-      <p className="note-status">{full ? copy.notesOverview : copy.notesPreview}</p>
+      <p className="note-status">{copy.notesPreview}</p>
       <ul className="note-list">
-        {copy.draftTopics.slice(0, full ? undefined : 2).map(topic => <li key={topic}>{topic}</li>)}
+        <li><Link to="/blog/$slug" params={{ slug: 'tanstack-router' }} className="text-link">{copy.routerArticleTitle}</Link></li>
       </ul>
-      {!full && <Link to="/blog" className="text-link">{copy.openNotes}</Link>}
+      <Link to="/blog" className="text-link">{copy.openNotes}</Link>
     </>
   );
 }

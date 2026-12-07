@@ -108,6 +108,30 @@
   text-underline-offset: 3px;
 }
 
+.contact-card-label-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .35rem .5rem;
+}
+
+.contact-card-actions {
+  display: grid;
+  gap: .5rem;
+  justify-items: end;
+}
+
+.contact-copy-button,
+.contact-copy-status {
+  display: none;
+}
+
+.contact-copy-button {
+  cursor: pointer;
+}
+
 .contact-secondary {
   display: flex;
   align-items: center;

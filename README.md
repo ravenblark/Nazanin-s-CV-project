@@ -12,6 +12,7 @@ A bilingual, single-author portfolio presented as a cozy pixel-art desktop. It i
 - [Technology](#technology)
 - [How the app is organized](#how-the-app-is-organized)
 - [Run locally](#run-locally)
+- [Run with Docker](#run-with-docker)
 - [Build and deploy](#build-and-deploy)
 - [AI-use disclosure](#ai-use-disclosure)
 - [Known follow-up work](#known-follow-up-work)
@@ -51,6 +52,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **Downloadable CVs:** English and Persian PDF versions are included in `public/cv/`.
 - **Writing section:** three articles cover TanStack Router, decisions made while building the site, and how its bilingual flow works.
 - **Responsive layout:** project detail cards and page layouts adapt for narrow screens.
+- **Dockerized production build:** a multi-stage image builds the app and serves the static site with Nginx, including fallback routing for direct links.
 - **No runtime service required:** the portfolio can be built and served as static files.
 
 ## Pages and routes
@@ -157,9 +159,21 @@ npm run preview  # Serve the production build locally
 
 The production files are written to `dist/`.
 
+## Run with Docker
+
+Docker Engine and the Docker Compose plugin are required.
+
+Build the production image and start the portfolio:
+
+```sh
+docker compose up --build
+```
+
+Open [](http://localhost:8080). The Nginx configuration serves the client-side routes directly, so pages such as `/projects/f1-hub` also work when opened or refreshed. Stop the container with `Ctrl+C`, or run `docker compose down` from the project directory.
+
 ## Build and deploy
 
-Build the static site with `npm run build`, then publish the contents of `dist/` to a static hosting provider. Configure the host to serve `index.html` for application routes such as `/projects/f1-hub` and `/blog/bilingual-site`; this is needed so direct links and browser refreshes work with client-side routing.
+Build the static site with `npm run build`, then publish the contents of `dist/` to a static hosting provider. Configure the host to serve `index.html` for application routes such as `/projects/f1-hub` and `/blog/bilingual-site`; this is needed so direct links and browser refreshes work with client-side routing. For container hosting, `docker compose up --build` creates and serves the production build through Nginx.
 
 No environment variables are required by the portfolio. The third-party project live-site links are listed on their detail pages and above; they are separate deployments from this portfolio.
 
@@ -172,7 +186,7 @@ AI assistance was used while preparing project documentation and implementation 
 These brief-related delivery items are not currently present in this repository:
 
 - An automated test suite (the current `build` script type-checks and bundles the app, but does not run tests).
-- A Dockerfile and a GitHub Actions workflow for building or deploying the site.
+- A GitHub Actions workflow for building or deploying the site.
 - A published live URL for this portfolio itself. The project examples above have their own live URLs.
 - A separate author byline on each article page.
 - A recorded accessibility or Lighthouse performance audit.

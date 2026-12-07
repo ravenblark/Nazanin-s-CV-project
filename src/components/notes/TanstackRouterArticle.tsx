@@ -10,7 +10,7 @@ export function TanstackRouterArticle() {
         <div className="note-article-meta">
           <span className="note-index-status">{copy.published}</span>
           <span aria-hidden="true">·</span>
-          <span>{copy.readingTime}</span>
+          <span>{copy.routerArticleReadingTime}</span>
         </div>
         <h1>{article.title}</h1>
         <p className="note-article-lead">{article.lead}</p>

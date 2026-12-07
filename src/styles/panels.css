@@ -6,7 +6,17 @@
 .single-window { width: min(100%, 39rem); margin-inline: auto; }
 .single-window h3 { margin: 1rem 0 .55rem; }
 .single-window h3:first-child { margin-top: 0; }
-.contact-links, .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.contact-panel { display: grid; gap: 1.2rem; }
+.contact-panel-intro h2 { margin: 0 0 .45rem; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.4; }
+.contact-panel-intro p, .contact-secondary p { margin: 0; color: var(--muted); line-height: 1.7; }
+.contact-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: clamp(.85rem, 3vw, 1.2rem); border: 1px solid var(--line-soft); border-radius: 8px; background: linear-gradient(135deg, var(--lavender-soft), var(--paper) 78%); box-shadow: 3px 3px 0 var(--lavender); }
+.contact-card-mark { display: grid; width: 3rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--line-soft); border-radius: 7px; background: var(--paper); color: var(--accent); font: 800 1.45rem/1 var(--mono); }
+.contact-card-details { display: grid; gap: .2rem; min-width: 0; }
+.contact-card-label { color: var(--muted); font-size: .78rem; font-weight: 750; }
+.contact-card-address { width: fit-content; max-width: 100%; color: var(--accent-deep); font-weight: 800; overflow-wrap: anywhere; text-underline-offset: 3px; }
+.contact-secondary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line-soft); }
+.contact-secondary h3 { margin: 0 0 .25rem; font-size: .98rem; }
 .tags { margin: 0; padding: 0; list-style: none; }
 .tags li { background: var(--lavender-soft); border-radius: 4px; padding: .18rem .5rem; font-size: .85rem; }
 
@@ -25,14 +35,12 @@
 }
 .note-index-card--published { text-decoration: none; box-shadow: 3px 3px 0 var(--lavender); }
 .note-index-card--published:hover { border-color: var(--accent); background: color-mix(in srgb, var(--lavender-soft) 46%, var(--paper)); }
-.note-index-card--draft { background: color-mix(in srgb, var(--paper) 78%, var(--blush)); }
 .note-index-number { display: grid; width: 2.45rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--lavender-soft); color: var(--accent-deep); font: 750 .8rem/1 var(--mono); }
 .note-index-copy { display: grid; justify-items: start; gap: .3rem; min-width: 0; }
 .note-index-status { color: var(--muted); font-size: .78rem; font-weight: 750; }
 .note-index-title { font-size: 1.08rem; font-weight: 800; line-height: 1.4; }
 .note-index-summary { color: var(--muted); line-height: 1.65; }
 .note-index-action { margin-block-start: .2rem; color: var(--accent); font-size: .88rem; font-weight: 750; }
-.note-index-pending { align-self: center; color: var(--muted); font-size: 1.4rem; }
 .note-article { max-width: 52rem; margin-inline: auto; line-height: 1.85; }
 .note-article-header { margin-block-end: 1.5rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line-soft); border-inline-start: 4px solid var(--accent); border-radius: 8px; background: linear-gradient(135deg, var(--lavender-soft), var(--paper) 72%); }
 .note-article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block-end: .65rem; color: var(--muted); font-size: .8rem; }
@@ -44,6 +52,9 @@
 .note-article-section p, .note-article-summary p { margin: .55rem 0; }
 .note-article-section ul { padding-inline-start: 1.4rem; }
 .note-article-section li + li { margin-block-start: .28rem; }
+.note-language-steps { padding-inline-start: 1.5rem; }
+.note-language-steps > li + li { margin-block-start: 1.2rem; }
+.note-language-steps h3 { margin: 0 0 .4rem; font-size: 1.02rem; line-height: 1.5; }
 .note-article pre { overflow-x: auto; margin: .8rem 0; padding: .85rem 1rem; border: 1px solid var(--line-soft); border-radius: 7px; background: color-mix(in srgb, var(--lavender-soft) 60%, var(--paper)); text-align: left; direction: ltr; line-height: 1.6; }
 .note-article pre code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; white-space: pre; }
 .note-table-wrap { overflow-x: auto; margin-block: .85rem; border: 1px solid var(--line-soft); border-radius: 7px; }

@@ -53,7 +53,7 @@ export function CvPage() {
 
           <section className="resume-section resume-writing">
             <h3>{copy.cvWriting}</h3>
-            <NotesPreview />
+            <NotesPreview showAll />
           </section>
         </div>
       </div>

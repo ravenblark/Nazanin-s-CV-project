@@ -77,9 +77,11 @@
 @media (max-width: 440px) {
   .intro-layout { gap: .75rem; }
   .footbar { flex-wrap: wrap; }
+  .contact-card { grid-template-columns: auto minmax(0, 1fr); }
+  .contact-card > .button { grid-column: 1 / -1; justify-self: start; }
+  .contact-secondary { align-items: flex-start; flex-direction: column; }
   .project-results .project-grid { grid-template-columns: minmax(0, 1fr); }
   .note-index-card { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; }
-  .note-index-pending { display: none; }
   .note-flow { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
   .note-flow li { min-height: 3rem; }
   .note-flow li:not(:last-child)::after { inset-inline-end: 50%; inset-block-start: auto; inset-block-end: -.75rem; content: "↓"; transform: translateX(50%); }

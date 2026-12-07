@@ -22,7 +22,7 @@ const blogRoute = createRoute({ getParentRoute: () => rootRoute, path: '/blog', 
 const noteArticleRoute = createRoute({ getParentRoute: () => rootRoute, path: '/blog/$slug', component: NoteArticlePage });
 export const router = createRouter({ routeTree: rootRoute.addChildren([
   homeRoute, profileRoute, resumeRoute, projectsRoute, projectRoute, contactRoute, blogRoute, noteArticleRoute,
-]) });
+]), basepath: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });
 
 // Module Augmentation
 // Register: saving type infos

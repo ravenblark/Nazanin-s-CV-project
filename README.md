@@ -54,7 +54,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **Writing section:** three articles cover TanStack Router, decisions made while building the site, and how its bilingual flow works.
 - **Responsive layout:** project detail cards and page layouts adapt for narrow screens.
 - **Dockerized production build:** a multi-stage image builds the app and serves the static site with Nginx, including fallback routing for direct links.
-- **GitHub Actions CI:** pushes and pull requests build the app and Docker image; the workflow does not publish or deploy them.
+- **GitHub Actions:** pushes and pull requests build the app and Docker image; pushes to `main` also publish the portfolio to GitHub Pages.
 - **No runtime service required:** the portfolio can be built and served as static files.
 
 ## Pages and routes
@@ -175,11 +175,11 @@ Open [http://localhost:8080](http://localhost:8080). The Nginx configuration ser
 
 ## Continuous integration
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatch. It installs the locked npm dependencies, runs the production build, and builds the Docker image to catch container configuration errors. The repository does not have a test suite yet, and this workflow does not publish an image or deploy the site.
+The [CI workflow](.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatch. It installs the locked npm dependencies, runs the production build, and builds the Docker image. The [deployment workflow](.github/workflows/deploy.yml) publishes the site to GitHub Pages when changes are pushed to `main`, or when manually started from the Actions tab. The repository does not have a test suite yet, and the CI workflow does not publish a Docker image.
 
 ## Build and deploy
 
-Build the static site with `npm run build`, then publish the contents of `dist/` to a static hosting provider. Configure the host to serve `index.html` for application routes such as `/projects/f1-hub` and `/blog/bilingual-site`; this is needed so direct links and browser refreshes work with client-side routing. For container hosting, `docker compose up --build` creates and serves the production build through Nginx.
+After the first successful deployment, the GitHub Pages site will be available at [https://ravenblark.github.io/Nazanin-s-CV-project/](https://ravenblark.github.io/Nazanin-s-CV-project/). In the repository settings, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds the app with its repository base path and adds a fallback for client-side routes, so links such as `/projects/f1-hub` continue to work after refresh. For local preview, run `npm run build` and `npm run preview`; for container hosting, `docker compose up --build` creates and serves the production build through Nginx.
 
 No environment variables are required by the portfolio. The third-party project live-site links are listed on their detail pages and above; they are separate deployments from this portfolio.
 
@@ -192,7 +192,6 @@ AI assistance was used while preparing project documentation and implementation 
 These brief-related delivery items are not currently present in this repository:
 
 - An automated test suite (the current `build` script type-checks and bundles the app, but does not run tests).
-- A published live URL for this portfolio itself. The project examples above have their own live URLs.
 - A separate author byline on each article page.
 - A recorded accessibility or Lighthouse performance audit.
 

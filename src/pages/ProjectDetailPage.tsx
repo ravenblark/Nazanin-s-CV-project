@@ -16,7 +16,7 @@ export function ProjectDetailPage() {
   const details = copy.projectDetails[project.slug];
 
   return (
-    <SingleWindow title={details.title} tone="mint">
+    <SingleWindow title={details.title} tone="mint" wide>
       <ProjectArtwork project={project} large />
       <p className="role">{details.category}</p>
       <p>{details.description}</p>

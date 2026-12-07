@@ -32,7 +32,7 @@ The app is static and client-side: profile, project, article, and translation co
 | Introduction and shared navigation | Home page introduces the author; a shared desktop shell and site navigation appear throughout the app. |
 | Team member cards and individual CVs | Adapted for one person: `/team` contains the author's profile card and URL-backed availability filter; `/team/nazanin` contains the CV, availability status, and downloadable PDFs. |
 | Project catalogue and project details | `/projects` supports search and filters; each project has a detail page with its problem, solution, tools, learning, creator, source repository, and live site. |
-| Writing index and article pages | `/blog` lists three notes; `/blog/:slug` opens each article with its title, lead, publication date, and reading time. The site has one author, but articles do not currently show a separate byline. |
+| Writing index and article pages | `/blog` lists three notes; `/blog/:slug` opens each article with its title, linked author byline, lead, publication date, and reading time. The byline links Nazanin's name to her CV. |
 | Persian and English | A language switch updates page copy, document direction and metadata, and remembers the selection in browser storage. |
 | Persistent theme | A light/dark theme switch saves the chosen theme in browser storage and restores it after refresh. |
 | Responsive and accessible interface | Layouts adapt to smaller screens and use semantic landmarks, labelled controls, and a skip link. This is not a formal WCAG audit. |

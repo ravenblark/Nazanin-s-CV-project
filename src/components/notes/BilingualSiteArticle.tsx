@@ -1,4 +1,5 @@
 import { useLocale } from '../../hooks/useLocale';
+import { NoteByline } from './NoteByline';
 
 export function BilingualSiteArticle() {
   const { locale, copy } = useLocale();
@@ -8,6 +9,8 @@ export function BilingualSiteArticle() {
     <article className="note-article" lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
       <header className="note-article-header">
         <div className="note-article-meta">
+          <NoteByline />
+          <span aria-hidden="true">·</span>
           <span className="note-index-status">{copy.published}</span>
           <span aria-hidden="true">·</span>
           <span>{copy.bilingualSiteReadingTime}</span>

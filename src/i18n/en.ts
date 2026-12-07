@@ -3,6 +3,7 @@ export const english = {
   pageDescription: 'Nazanin Narges Zhaleh’s frontend portfolio, projects, and notes.',
   portfolioTitle: 'Nazanin Narges Zhaleh’s portfolio',
   name: 'Nazanin Narges Zhaleh',
+  by: 'By',
   intro: 'I’m a computer science student in Tehran. I build websites with React and TypeScript.',
   role: 'Junior Frontend Developer',
   skipLink: 'Skip to content',

@@ -13,6 +13,7 @@ A bilingual, single-author portfolio presented as a cozy pixel-art desktop. It i
 - [How the app is organized](#how-the-app-is-organized)
 - [Run locally](#run-locally)
 - [Run with Docker](#run-with-docker)
+- [Continuous integration](#continuous-integration)
 - [Build and deploy](#build-and-deploy)
 - [AI-use disclosure](#ai-use-disclosure)
 - [Known follow-up work](#known-follow-up-work)
@@ -53,6 +54,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **Writing section:** three articles cover TanStack Router, decisions made while building the site, and how its bilingual flow works.
 - **Responsive layout:** project detail cards and page layouts adapt for narrow screens.
 - **Dockerized production build:** a multi-stage image builds the app and serves the static site with Nginx, including fallback routing for direct links.
+- **GitHub Actions CI:** pushes and pull requests build the app and Docker image; the workflow does not publish or deploy them.
 - **No runtime service required:** the portfolio can be built and served as static files.
 
 ## Pages and routes
@@ -169,7 +171,11 @@ Build the production image and start the portfolio:
 docker compose up --build
 ```
 
-Open [](http://localhost:8080). The Nginx configuration serves the client-side routes directly, so pages such as `/projects/f1-hub` also work when opened or refreshed. Stop the container with `Ctrl+C`, or run `docker compose down` from the project directory.
+Open [http://localhost:8080](http://localhost:8080). The Nginx configuration serves the client-side routes directly, so pages such as `/projects/f1-hub` also work when opened or refreshed. Stop the container with `Ctrl+C`, or run `docker compose down` from the project directory.
+
+## Continuous integration
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatch. It installs the locked npm dependencies, runs the production build, and builds the Docker image to catch container configuration errors. The repository does not have a test suite yet, and this workflow does not publish an image or deploy the site.
 
 ## Build and deploy
 
@@ -186,7 +192,6 @@ AI assistance was used while preparing project documentation and implementation 
 These brief-related delivery items are not currently present in this repository:
 
 - An automated test suite (the current `build` script type-checks and bundles the app, but does not run tests).
-- A GitHub Actions workflow for building or deploying the site.
 - A published live URL for this portfolio itself. The project examples above have their own live URLs.
 - A separate author byline on each article page.
 - A recorded accessibility or Lighthouse performance audit.

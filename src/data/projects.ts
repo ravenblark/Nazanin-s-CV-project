@@ -4,6 +4,9 @@ export const projects = [
   {
     slug: 'f1-hub',
     glyph: 'race',
+    imageUrl: 'projects/f1-hub.png',
+    imageWidth: 1440,
+    imageHeight: 900,
     owner: profile.slug,
     tags: ['formula-1', 'html', 'css', 'javascript'],
     tools: ['HTML', 'CSS', 'JavaScript'],
@@ -13,6 +16,9 @@ export const projects = [
   {
     slug: 'gang-of-forty-shop',
     glyph: 'shop',
+    imageUrl: 'rate-limit-shop2.png',
+    imageWidth: 1039,
+    imageHeight: 649,
     owner: profile.slug,
     tags: ['storefront', 'react', 'typescript'],
     tools: ['React', 'TypeScript', 'REST API'],

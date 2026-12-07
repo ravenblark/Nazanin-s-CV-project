@@ -1,6 +1,6 @@
 import { getRouteApi, Link } from '@tanstack/react-router';
-import { Icon } from '../components/Icon';
 import { ProjectTags } from '../components/projects/ProjectPreview';
+import { ProjectArtwork } from '../components/projects/ProjectArtwork';
 import { SingleWindow } from '../components/Window';
 import { projects } from '../data/projects';
 import { useLocale } from '../hooks/useLocale';
@@ -17,9 +17,7 @@ export function ProjectDetailPage() {
 
   return (
     <SingleWindow title={details.title} tone="mint">
-      <div className={'project-art project-art--large project-art--' + project.glyph}>
-        <Icon name={project.glyph} />
-      </div>
+      <ProjectArtwork project={project} large />
       <p className="role">{details.category}</p>
       <p>{details.description}</p>
       <ProjectTags project={project} />

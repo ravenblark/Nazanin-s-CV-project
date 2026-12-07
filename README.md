@@ -32,6 +32,7 @@ The app is static and client-side: profile, project, article, and translation co
 | Project catalogue and project details | `/projects` supports search and filters; each project has a detail page with its problem, solution, tools, learning, creator, source repository, and live site. |
 | Writing index and article pages | `/blog` lists three notes; `/blog/:slug` opens each article with its title, lead, publication date, and reading time. The site has one author, but articles do not currently show a separate byline. |
 | Persian and English | A language switch updates page copy, document direction and metadata, and remembers the selection in browser storage. |
+| Persistent theme | A light/dark theme switch saves the chosen theme in browser storage and restores it after refresh. |
 | Responsive and accessible interface | Layouts adapt to smaller screens and use semantic landmarks, labelled controls, and a skip link. This is not a formal WCAG audit. |
 | Unknown routes | The router displays a not-found page for unsupported addresses. |
 | Collaboration and contribution records | Solo adaptation: the repository has one author, so team roles and pull-request collaboration are not fabricated. |
@@ -43,6 +44,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **English and Persian interface:** translation dictionaries are kept in `src/i18n/en.ts` and `src/i18n/fa.ts`.
 - **Right-to-left support:** Persian sets the document language to `fa` and direction to `rtl`; English sets `en` and `ltr`.
 - **Remembered language choice:** the app saves the selected locale in `localStorage` and falls back safely if browser storage is unavailable.
+- **Persistent light and dark themes:** the selected color theme is saved separately from the language preference and restored on the next visit.
 - **URL-based navigation:** TanStack Router maps each page and project or article slug to its own route.
 - **Searchable projects:** search by title, description, topic, tools, or tags. Tag and creator filters are reflected in the URL, so a filtered list can be bookmarked or shared.
 - **Project case-study details:** project pages explain the problem, solution, tools, and lessons learned, then link to the repository and live site.

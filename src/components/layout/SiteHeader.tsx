@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useLocale } from '../../hooks/useLocale';
 import { LanguageSwitch } from './LanguageSwitch';
+import { ThemeSwitch } from './ThemeSwitch';
 
 export function SiteHeader({ pathname }: { pathname: string }) {
   const { copy } = useLocale();
@@ -50,6 +51,7 @@ export function SiteHeader({ pathname }: { pathname: string }) {
           <Link to="/blog" onClick={closeMenu}>{copy.notes}</Link>
         </nav>
         <LanguageSwitch />
+        <ThemeSwitch />
       </div>
     </header>
   );

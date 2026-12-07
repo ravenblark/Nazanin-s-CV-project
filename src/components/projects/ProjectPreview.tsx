@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type { Project } from '../../data/projects';
 import { useLocale } from '../../hooks/useLocale';
-import { Icon } from '../Icon';
+import { ProjectArtwork } from './ProjectArtwork';
 
 export function ProjectTags({ project }: { project: Project }) {
   const { copy } = useLocale();
@@ -17,9 +17,7 @@ export function ProjectPreview({ project, showMetadata = false }: { project: Pro
   const details = copy.projectDetails[project.slug];
   return (
     <Link to="/projects/$slug" params={{ slug: project.slug }} className="project-card">
-      <div className={'project-art project-art--' + project.glyph}>
-        <Icon name={project.glyph} />
-      </div>
+      <ProjectArtwork project={project} />
       <div className="project-label">
         <h3><bdi>{details.title}</bdi></h3>
         <p>{details.category}</p>

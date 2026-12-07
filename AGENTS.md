@@ -25,7 +25,7 @@ These instructions apply to the entire repository.
 - `src/components/`: shared layout, project, CV, and article components.
 - `src/data/`: profile and project records.
 - `src/i18n/en.ts` and `src/i18n/fa.ts`: user-facing copy in English and Persian.
-- `src/context/` and `src/hooks/`: locale Context and shared hooks.
+- `src/context/` and `src/hooks/`: locale/theme Context and shared hooks.
 - `src/lib/project-search.ts`: project filtering and matching.
 - `src/styles.css` and `src/styles/`: style imports and page, responsive, and print styles.
 - `public/`: public assets, CV PDFs, and fonts.
@@ -34,8 +34,10 @@ These instructions apply to the entire repository.
 
 - Put user-facing text in the translation dictionaries instead of hard-coding it in components.
 - `src/i18n/fa.ts` is typed as `typeof english`. Keep the English and Persian dictionaries structurally in sync.
-- Use `useLocale()` to read the current locale and copy. `LocaleProvider` owns document `lang`, `dir`, title, description, and persistence.
+- Use `useLocale()` to read the current locale, theme, setters, and copy. `LocaleProvider` owns document `lang`, `dir`, title, description, and persistence for both locale and theme.
 - Preserve the `nazanin-portfolio-language` storage key unless there is a migration plan.
+- Persist the visual theme under `nazanin-portfolio-theme`; do not combine it with the language preference.
+- Theme palettes are selected with `:root[data-theme="dark"]`; prefer existing semantic CSS variables so both palettes stay consistent.
 - Use logical CSS properties such as `margin-inline` and `padding-block` where appropriate. Avoid forcing left-to-right layout on Persian content; mark technical strings with `dir="ltr"` or `<bdi>` when needed.
 
 ## Routes and content

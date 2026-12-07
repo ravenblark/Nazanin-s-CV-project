@@ -17,9 +17,29 @@
   --honey: color-mix(in srgb, var(--amber) 45%, var(--paper));
   --line-soft: color-mix(in srgb, var(--ink) 32%, var(--lavender));
   --shadow: color-mix(in srgb, var(--ink) 44%, transparent);
+  --desktop-overlay-start: color-mix(in srgb, var(--lavender) 32%, transparent);
+  --desktop-overlay-end: color-mix(in srgb, var(--ink) 22%, transparent);
   --mono: "Cascadia Mono", "Courier New", monospace;
   --persian-font: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eee9e4;
+  --paper: #202023;
+  --lavender: #53545a;
+  --coral: #d78478;
+  --amber: #cdb57c;
+  --green: #79a98c;
+  --accent: #c5b79e;
+  --accent-deep: #e1d4bd;
+  --muted: #b9b7b2;
+  --line-soft: color-mix(in srgb, var(--ink) 18%, var(--lavender));
+  --shadow: rgb(0 0 0 / 56%);
+  --desktop-overlay-start: rgb(18 18 20 / 86%);
+  --desktop-overlay-end: rgb(15 15 17 / 94%);
+}
+
 @font-face {
   font-family: Vazirmatn;
   src: url('/fonts/Vazirmatn-Variable.woff2') format('woff2');
@@ -27,18 +47,48 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
 html[lang="fa"] {
   font-family: var(--persian-font);
   --mono: var(--persian-font);
 }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 280px; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-p { margin: 0 0 .75rem; }
-p:last-child { margin-bottom: 0; }
-h1, h2, h3 { line-height: 1.22; }
-.sr-only, .skip-link:not(:focus) {
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+p {
+  margin: 0 0 .75rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.22;
+}
+
+.sr-only,
+.skip-link:not(:focus) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -47,6 +97,7 @@ h1, h2, h3 { line-height: 1.22; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 .skip-link:focus {
   position: absolute;
   top: .5rem;

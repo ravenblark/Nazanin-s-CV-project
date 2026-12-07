@@ -15,38 +15,6 @@
 }
 
 @media (max-width: 760px) {
-  .contact-card-actions {
-    grid-column: 1 / -1;
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .contact-card-actions .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    text-align: center;
-  }
-
-  .contact-copy-button {
-    display: inline-grid;
-    width: 2rem;
-    height: 2rem;
-    flex: 0 0 2rem;
-    place-items: center;
-    padding: 0;
-    font-size: 1.1rem;
-    box-shadow: 1px 1px 0 var(--ink);
-  }
-
-  .contact-copy-status:not(:empty) {
-    display: block;
-    flex-basis: 100%;
-    color: var(--muted);
-    font-size: .85rem;
-  }
-
   .resume-identity .availability-badge {
     display: flex;
     margin: .3rem auto .45rem;
@@ -198,8 +166,9 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .contact-card-actions {
-    grid-template-columns: minmax(0, 1fr);
+  .contact-card>.button {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .contact-secondary {

@@ -11,7 +11,7 @@ export function BilingualSiteArticle() {
         <div className="note-article-meta">
           <NoteByline />
           <span aria-hidden="true">·</span>
-          <span className="note-index-status">{copy.published}</span>
+          <span className="note-index-status">{copy.bilingualSiteDate}</span>
           <span aria-hidden="true">·</span>
           <span>{copy.bilingualSiteReadingTime}</span>
         </div>

@@ -11,7 +11,7 @@ export function TanstackRouterArticle() {
         <div className="note-article-meta">
           <NoteByline />
           <span aria-hidden="true">·</span>
-          <span className="note-index-status">{copy.published}</span>
+          <span className="note-index-status">{copy.routerArticleDate}</span>
           <span aria-hidden="true">·</span>
           <span>{copy.routerArticleReadingTime}</span>
         </div>

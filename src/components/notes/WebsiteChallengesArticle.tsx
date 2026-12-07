@@ -11,7 +11,7 @@ export function WebsiteChallengesArticle() {
         <div className="note-article-meta">
           <NoteByline />
           <span aria-hidden="true">·</span>
-          <span className="note-index-status">{copy.published}</span>
+          <span className="note-index-status">{copy.websiteChallengesDate}</span>
           <span aria-hidden="true">·</span>
           <span>{copy.websiteChallengesReadingTime}</span>
         </div>
@@ -21,62 +21,36 @@ export function WebsiteChallengesArticle() {
 
       <p className="note-article-intro">{article.intro}</p>
 
-      <section className="note-article-section">
-        <h2>{article.sectionTitle}</h2>
-        <p>{article.sectionText}</p>
-        <h3>{article.comparisonTitle}</h3>
-        <div className="note-table-wrap">
-          <table className="note-table">
-            <thead>
-              <tr>{article.comparisonColumns.map(column => <th key={column} scope="col">{column}</th>)}</tr>
-            </thead>
-            <tbody>
-              {article.comparisonRows.map(([feature, refValue, stateValue]) => (
-                <tr key={feature}>
-                  <th scope="row">{feature}</th>
-                  <td dir="auto">{refValue === 'ref.current' ? <code dir="ltr">{refValue}</code> : refValue}</td>
-                  <td dir="auto">{stateValue}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>{article.summary}</p>
-      </section>
+      {article.sections.map(section => (
+        <section className="note-article-section" key={section.title}>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          {section.tableColumns.length > 0 && (
+            <div className="note-table-wrap">
+              {section.tableTitle && <h3>{section.tableTitle}</h3>}
+              <table className="note-table">
+                <thead>
+                  <tr>{section.tableColumns.map(column => <th key={column} scope="col">{column}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {section.tableRows.map(([label, ...values]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {values.map((value, index) => <td key={index} dir="auto">{value}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.code && <pre dir="ltr"><code>{section.code}</code></pre>}
+          {section.bullets.length > 0 && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}
+        </section>
+      ))}
 
-      <section className="note-article-section">
-        <h2>{article.contextSectionTitle}</h2>
-        <pre dir="ltr"><code>{article.contextImport}</code></pre>
-        <p>{article.contextIntro}</p>
-        <h3>{article.contextDefinitionTitle}</h3>
-        <p>{article.contextScenario}</p>
-        <ul>{article.contextComponents.map(component => <li key={component}><code dir="ltr">{component}</code></li>)}</ul>
-        <h3>{article.noContextTitle}</h3>
-        <p>{article.noContextDescription}</p>
-        <h3>{article.withContextTitle}</h3>
-        <p>{article.withContextDescription}</p>
-      </section>
-
-      <section className="note-article-section">
-        <h2>{article.effectsSectionTitle}</h2>
-        <div className="note-table-wrap">
-          <table className="note-table">
-            <thead>
-              <tr>{article.effectsComparisonColumns.map(column => <th key={column} scope="col">{column}</th>)}</tr>
-            </thead>
-            <tbody>
-              {article.effectsComparisonRows.map(([hook, timing, use]) => (
-                <tr key={hook}>
-                  <th scope="row"><code dir="ltr">{hook}</code></th>
-                  <td>{timing}</td>
-                  <td>{use}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h3>{article.whyLayoutTitle}</h3>
-        {article.whyLayoutParagraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <section className="note-article-summary">
+        <h2>{article.conclusionTitle}</h2>
+        {article.conclusionParagraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </section>
     </article>
   );

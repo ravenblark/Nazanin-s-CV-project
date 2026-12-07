@@ -52,7 +52,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **Collaboration availability:** the author's status is shared across the profile card and CV, and the team page filter is reflected in the URL.
 - **Project case-study details:** project pages explain the problem, solution, tools, and lessons learned, then link to the repository and live site.
 - **Downloadable CVs:** English and Persian PDF versions are included in `public/cv/`.
-- **Writing section:** three articles cover TanStack Router, decisions made while building the site, and how its bilingual flow works.
+- **Writing section:** three articles cover TanStack Router, maintainable code, and how the site works in English and Persian.
 - **Responsive layout:** project detail cards and page layouts adapt for narrow screens.
 - **Dockerized production build:** a multi-stage image builds the app and serves the static site with Nginx, including fallback routing for direct links.
 - **GitHub Actions:** pushes and pull requests build the app and Docker image; pushes to `main` also publish the portfolio to GitHub Pages.

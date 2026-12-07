@@ -12,6 +12,28 @@
   box-shadow: 3px 3px 0 var(--lavender);
   text-align: center;
 }
+.team-member-card {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  display: grid;
+  gap: .8rem;
+  padding: clamp(.8rem, 2.5vw, 1.05rem);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--lavender-soft);
+  box-shadow: 3px 3px 0 var(--lavender);
+}
+.team-member-heading { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: .8rem; }
+.team-member-portrait { width: 4.5rem; padding: 3px; border-width: 1px; border-radius: 8px; box-shadow: 2px 2px 0 var(--lavender); }
+.team-member-heading h3 { margin: 0 0 .25rem; font-size: clamp(1.05rem, 3.5vw, 1.35rem); overflow-wrap: anywhere; }
+.team-member-heading .role { margin: 0; }
+.team-member-intro { margin: 0; font-size: .94rem; line-height: 1.65; }
+.team-member-skills { padding-block-start: .65rem; border-block-start: 1px solid var(--line-soft); }
+.team-member-skills h4 { margin: 0 0 .45rem; font-size: .85rem; }
+.team-member-card .tags { gap: .4rem; }
+.team-member-card .tags li { padding: .16rem .4rem; border: 1px solid var(--line-soft); border-radius: 5px; background: var(--paper); font-size: .78rem; }
+.team-member-actions { display: flex; justify-content: flex-start; padding-block-start: .1rem; }
+.team-member-cv-link { justify-self: start; }
 .resume-portrait { width: min(8.75rem, 100%); max-width: none; margin-inline: auto; }
 .resume-identity h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
 .resume-contact {

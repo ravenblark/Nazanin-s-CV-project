@@ -37,8 +37,8 @@ export function matchesProject(project: Project, search: ProjectSearch) {
   if (!query) return true;
 
   const labels = Object.values(translations).flatMap(copy => {
-    const { title, category, description } = copy.projectDetails[project.slug];
-    return [title, category, description, copy.name, ...project.tags.map(tag => copy.projectTagLabels[tag])];
+    const { title, category, description, problem, solution, learning } = copy.projectDetails[project.slug];
+    return [title, category, description, problem, solution, learning, copy.name, ...project.tools, ...project.tags.map(tag => copy.projectTagLabels[tag])];
   });
   const searchable = normalize([project.slug, ...project.tags, ...labels].join(' '));
   return query.split(/\s+/).every(word => searchable.includes(word));

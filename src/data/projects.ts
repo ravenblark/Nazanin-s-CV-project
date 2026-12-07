@@ -6,6 +6,8 @@ export const projects = [
     glyph: 'race',
     owner: profile.slug,
     tags: ['formula-1', 'html', 'css', 'javascript'],
+    tools: ['HTML', 'CSS', 'JavaScript'],
+    repositoryUrl: 'https://github.com/ravenblark/F1-HUB',
     liveUrl: 'https://ravenblark.github.io/F1-HUB/',
   },
   {
@@ -13,6 +15,8 @@ export const projects = [
     glyph: 'shop',
     owner: profile.slug,
     tags: ['storefront', 'react', 'typescript'],
+    tools: ['React', 'TypeScript', 'REST API'],
+    repositoryUrl: 'https://github.com/ravenblark/rate-limit-shop',
     liveUrl: 'https://rate-limit-shop.vercel.app/',
   },
 ] as const;

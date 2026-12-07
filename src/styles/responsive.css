@@ -81,6 +81,8 @@
   .contact-card > .button { grid-column: 1 / -1; justify-self: start; }
   .contact-secondary { align-items: flex-start; flex-direction: column; }
   .project-results .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-detail-sections { grid-template-columns: minmax(0, 1fr); }
+  .project-detail-section.project-detail-creator { grid-column: auto; }
   .note-index-card { grid-template-columns: auto minmax(0, 1fr); gap: .65rem; }
   .note-flow { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
   .note-flow li { min-height: 3rem; }

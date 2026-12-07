@@ -15,6 +15,11 @@
 }
 
 @media (max-width: 760px) {
+  .resume-identity .availability-badge {
+    display: flex;
+    margin: .3rem auto .45rem;
+  }
+
   .menubar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

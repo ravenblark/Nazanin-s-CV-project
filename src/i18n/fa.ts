@@ -251,6 +251,11 @@ export const persian: typeof english = {
   notFound: 'صفحه پیدا نشد',
   missingAddress: 'صفحه‌ای در این نشانی وجود ندارد.',
   returnHome: 'بازگشت به خانه',
+  availableForCollaboration: 'آمادهٔ همکاری',
+  notAvailableForCollaboration: 'فعلاً آمادهٔ همکاری نیستم',
+  teamAvailability: 'وضعیت همکاری',
+  onlyAvailableMembers: 'فقط اعضای آمادهٔ همکاری',
+  noAvailableMembers: 'عضو آمادهٔ همکاری با این فیلتر پیدا نشد.',
   projectDetails: {
     'f1-hub': {
       title: 'F1-HUB',

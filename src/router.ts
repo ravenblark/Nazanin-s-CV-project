@@ -1,6 +1,7 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { Desktop } from './components/layout/Desktop';
 import { validateProjectSearch } from './lib/project-search';
+import { validateTeamSearch } from './lib/team-search';
 import { HomePage } from './pages/HomePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { CvPage } from './pages/CvPage';
@@ -13,7 +14,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 const rootRoute = createRootRoute({ component: Desktop, notFoundComponent: NotFoundPage });
 const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: HomePage });
-const profileRoute = createRoute({ getParentRoute: () => rootRoute, path: '/team', component: ProfilePage });
+const profileRoute = createRoute({ getParentRoute: () => rootRoute, path: '/team', validateSearch: validateTeamSearch, component: ProfilePage });
 const resumeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/team/nazanin', component: CvPage });
 const projectsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/projects', validateSearch: validateProjectSearch, component: ProjectsPage });
 const projectRoute = createRoute({ getParentRoute: () => rootRoute, path: '/projects/$slug', component: ProjectDetailPage });

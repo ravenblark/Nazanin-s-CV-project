@@ -249,6 +249,11 @@ export const english = {
   notFound: 'Page not found',
   missingAddress: 'There’s no page at this address.',
   returnHome: 'Return home',
+  availableForCollaboration: 'Ready to collaborate',
+  notAvailableForCollaboration: 'Not currently available',
+  teamAvailability: 'Availability',
+  onlyAvailableMembers: 'Only members ready to collaborate',
+  noAvailableMembers: 'No available members match this filter.',
   projectDetails: {
     'f1-hub': {
       title: 'F1-HUB',

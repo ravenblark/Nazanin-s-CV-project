@@ -15,8 +15,8 @@
 }
 
 .team-member-card {
-  width: min(100%, 32rem);
-  margin-inline: auto;
+  width: 100%;
+  margin: 0;
   display: grid;
   gap: .8rem;
   padding: clamp(.8rem, 2.5vw, 1.05rem);
@@ -24,6 +24,85 @@
   border-radius: 8px;
   background: var(--lavender-soft);
   box-shadow: 3px 3px 0 var(--lavender);
+}
+
+.team-directory {
+  display: grid;
+  width: min(100%, 32rem);
+  gap: .75rem;
+  margin-inline: auto;
+}
+
+.team-availability-filter {
+  min-width: 0;
+  margin: 0;
+  padding: .55rem .7rem .7rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.team-availability-filter legend {
+  padding-inline: .25rem;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.team-availability-filter label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.team-availability-filter input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  accent-color: var(--accent-deep);
+}
+
+.team-empty {
+  margin: 0;
+  padding: .9rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: 7px;
+  color: var(--muted);
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: .18rem .5rem;
+  border: 1px solid color-mix(in srgb, var(--green) 65%, var(--line-soft));
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.availability-badge::before {
+  width: .45rem;
+  height: .45rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+.availability-badge[data-available="false"] {
+  border-color: var(--line-soft);
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.availability-badge[data-available="false"]::before {
+  background: var(--muted);
 }
 
 .team-member-heading {
@@ -49,6 +128,10 @@
 
 .team-member-heading .role {
   margin: 0;
+}
+
+.team-member-heading .availability-badge {
+  margin-block-start: .4rem;
 }
 
 .team-member-intro {
@@ -97,6 +180,10 @@
 
 .resume-identity h3 {
   font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.resume-identity .availability-badge {
+  margin: .3rem auto .75rem;
 }
 
 .resume-contact {

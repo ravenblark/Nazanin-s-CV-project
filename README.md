@@ -30,7 +30,7 @@ The app is static and client-side: profile, project, article, and translation co
 | Brief area | How this project handles it |
 | --- | --- |
 | Introduction and shared navigation | Home page introduces the author; a shared desktop shell and site navigation appear throughout the app. |
-| Team member cards and individual CVs | Adapted for one person: `/team` contains the author's profile card and `/team/nazanin` contains the CV and downloadable PDFs. |
+| Team member cards and individual CVs | Adapted for one person: `/team` contains the author's profile card and URL-backed availability filter; `/team/nazanin` contains the CV, availability status, and downloadable PDFs. |
 | Project catalogue and project details | `/projects` supports search and filters; each project has a detail page with its problem, solution, tools, learning, creator, source repository, and live site. |
 | Writing index and article pages | `/blog` lists three notes; `/blog/:slug` opens each article with its title, lead, publication date, and reading time. The site has one author, but articles do not currently show a separate byline. |
 | Persian and English | A language switch updates page copy, document direction and metadata, and remembers the selection in browser storage. |
@@ -49,6 +49,7 @@ The brief also describes quality and delivery items beyond the app pages. Their 
 - **Persistent light and dark themes:** the selected color theme is saved separately from the language preference and restored on the next visit.
 - **URL-based navigation:** TanStack Router maps each page and project or article slug to its own route.
 - **Searchable projects:** search by title, description, topic, tools, or tags. Tag and creator filters are reflected in the URL, so a filtered list can be bookmarked or shared.
+- **Collaboration availability:** the author's status is shared across the profile card and CV, and the team page filter is reflected in the URL.
 - **Project case-study details:** project pages explain the problem, solution, tools, and lessons learned, then link to the repository and live site.
 - **Downloadable CVs:** English and Persian PDF versions are included in `public/cv/`.
 - **Writing section:** three articles cover TanStack Router, decisions made while building the site, and how its bilingual flow works.
@@ -186,14 +187,6 @@ No environment variables are required by the portfolio. The third-party project 
 ## AI-use disclosure
 
 AI assistance was used while preparing project documentation and implementation changes, including this README. See [AI-USAGE.md](AI-USAGE.md) for the disclosure and review notes. The final project decisions and submitted work remain the author's responsibility.
-
-## Known follow-up work
-
-These brief-related delivery items are not currently present in this repository:
-
-- An automated test suite (the current `build` script type-checks and bundles the app, but does not run tests).
-- A separate author byline on each article page.
-- A recorded accessibility or Lighthouse performance audit.
 
 ## Contact and license
 

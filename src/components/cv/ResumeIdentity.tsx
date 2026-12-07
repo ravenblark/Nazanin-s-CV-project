@@ -1,4 +1,5 @@
 import { profile } from '../../data/profile';
+import { AvailabilityStatus } from '../AvailabilityStatus';
 import { useLocale } from '../../hooks/useLocale';
 import avatar from '../../avatar.png';
 
@@ -11,6 +12,7 @@ export function ResumeIdentity() {
       <div className="portrait resume-portrait"><img src={avatar} width="144" height="144" alt="" /></div>
       <h3 id="resume-name">{copy.name}</h3>
       <p className="role">{copy.role}</p>
+      <AvailabilityStatus available={profile.available} />
       <a className="button resume-download" href={import.meta.env.BASE_URL + 'cv/' + pdfName} download={pdfName}>
         {copy.downloadCv}
       </a>

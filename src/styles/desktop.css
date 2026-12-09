@@ -106,6 +106,10 @@
   font-family: var(--persian-font);
 }
 
+html[lang="fa"] .theme-switch button {
+  font-family: var(--persian-font);
+}
+
 .language-switch button[aria-pressed="true"],
 .theme-switch button[aria-pressed="true"] {
   background: var(--accent);

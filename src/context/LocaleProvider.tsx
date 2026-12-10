@@ -25,13 +25,13 @@ function readTheme(): Theme {
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState(readLocale);
+  const [locale, setLocale] = useState(readLocale); //Lazy Initialization
   const [theme, setTheme] = useState(readTheme);
   const copy = translations[locale];
 
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr';
+    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr'; //<html lang=locale dir=rtl/ltr>
     document.title = copy.pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', copy.pageDescription);
 

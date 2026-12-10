@@ -9,7 +9,7 @@ const projectsRoute = getRouteApi('/projects');
 export function useProjectFilters() {
   const search = projectsRoute.useSearch();
   const navigate = projectsRoute.useNavigate();
-  const editing = useRef(false);
+  const editing = useRef(false); //useRef caz we don't need a re-render
   const visibleProjects = projects.filter(project => matchesProject(project, search));
 
   function updateSearch(q: string) {
